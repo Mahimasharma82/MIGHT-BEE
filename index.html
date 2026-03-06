@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Might Bee</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="logo">
+        <!-- Bee logo on sidebar -->
+        <img src="./bee.png" />
+        <h1>Might<br><span>Bee</span></h1>
+      </div>
+      <div class="menu">
+        <div class="menu-item active"><a href="chat.html">🏠</a></div>
+        <div class="menu-item"><a href="chat.html">💬</a></div>
+        <div class="menu-item"><a href="buzz.html">📊</a></div>
+        <div class="menu-item"><a href="setting.html">⚙️</a></div>
+      </div>
+    </div>
+
+    <!-- Chat Section -->
+    <div class="chat-section">
+      <h2>Hello! I’m <span>Buzz Bee</span></h2>
+
+      <!-- 🐝 Animated Bee -->
+      <div class="bee-fly">
+        <img src="./bee.png" alt="buzz bee" />
+      </div>
+
+      <div class="chat-window">
+        <div class="message bot">I’m here to help you with your daily decisions.<br>What’s on your mind?</div>
+        <div class="message user">I need some advice</div>
+      </div>
+
+      <div class="input-box">
+        <input type="text" placeholder="Type a message..." id="userInput" />
+        <button id="sendBtn">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

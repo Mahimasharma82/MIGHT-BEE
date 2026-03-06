@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Might Bee | Chat History</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #fffbee;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: #ffda47;
+      padding: 15px 0;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #333;
+      border-bottom: 3px solid #f4c400;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .chat-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      overflow-y: auto;
+      gap: 15px;
+    }
+
+    /* Chat message bubbles */
+    .message {
+      max-width: 70%;
+      padding: 10px 15px;
+      border-radius: 15px;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      position: relative;
+      animation: pop 0.3s ease-in-out;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .incoming {
+      background-color: #fff;
+      align-self: flex-start;
+      border: 2px solid #ffda47;
+    }
+
+    .outgoing {
+      background-color: #ffda47;
+      align-self: flex-end;
+      color: #333;
+    }
+
+    /* Bee avatar */
+    .message::before {
+      content: "🐝";
+      position: absolute;
+      top: -20px;
+      font-size: 1.2rem;
+    }
+
+    .incoming::before {
+      left: -25px;
+    }
+
+    .outgoing::before {
+      right: -25px;
+    }
+
+    /* Chat input section */
+    .chat-input {
+      display: flex;
+      padding: 10px;
+      background-color: #ffda47;
+      border-top: 3px solid #f4c400;
+      position: sticky;
+      bottom: 0;
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    .chat-input button {
+      background-color: #f4b400;
+      border: none;
+      margin-left: 10px;
+      border-radius: 10px;
+      padding: 10px 15px;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: 600;
+    }
+
+    .chat-input button:hover {
+      background-color: #e09a00;
+    }
+
+    /* Navigation bar */
+    .nav-bar {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      width: 100%;
+      background: #ffda47;
+      padding: 15px 0;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      border-top: 3px solid #f4c400;
+    }
+
+    .nav-bar a {
+      color: #333;
+      text-decoration: none;
+      font-size: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: 0.3s;
+    }
+
+    .nav-bar a span {
+      font-size: 0.8rem;
+      margin-top: 5px;
+      font-weight: 600;
+    }
+
+    .nav-bar a:hover {
+      transform: scale(1.1);
+      color: #f4b400;
+    }
+
+    .active {
+      color: #f4b400;
+    }
+  </style>
+</head>
+<body>
+
+  <header>Chat History 🗨️</header>
+
+  <div class="chat-container" id="chatContainer">
+    <div class="message incoming">Hey there, welcome back to the hive!</div>
+    <div class="message outgoing">Hey Bee! Ready to buzz through the day 🐝✨</div>
+    <div class="message incoming">That’s the spirit! What’s on your honey-list today? 🍯</div>
+  </div>
+
+  <div class="chat-input">
+    <input type="text" id="chatInput" placeholder="Type your message...">
+    <button id="sendBtn">Send</button>
+  </div>
+
+  <footer class="nav-bar">
+    <a href="index.html"><i class="fas fa-home"></i><span>Home</span></a>
+    <a href="chat.html" class="active"><i class="fas fa-comments"></i><span>MS</span></a>
+    <a href="buzz.html"><i class="fas fa-chart-line"></i><span>Buzz</span></a>
+    <a href="settings.html"><i class="fas fa-cog"></i><span>Settings</span></a>
+  </footer>
+
+  <script>
+    const sendBtn = document.getElementById('sendBtn');
+    const chatInput = document.getElementById('chatInput');
+    const chatContainer = document.getElementById('chatContainer');
+
+    sendBtn.addEventListener('click', () => {
+      const text = chatInput.value.trim();
+      if (text) {
+        const msg = document.createElement('div');
+        msg.classList.add('message', 'outgoing');
+        msg.textContent = text;
+        chatContainer.appendChild(msg);
+        chatInput.value = '';
+
+        // Auto scroll
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+
+        // Simulate bee reply 🐝
+        setTimeout(() => {
+          const reply = document.createElement('div');
+          reply.classList.add('message', 'incoming');
+          reply.textContent = "Buzz buzz! Got your message 🐝";
+          chatContainer.appendChild(reply);
+          chatContainer.scrollTop = chatContainer.scrollHeight;
+        }, 800);
+      }
+    });
+  </script>
+
+</body>
+</html>
